@@ -1,68 +1,90 @@
+"use client";
+
 import Image from "next/image";
+
+const productsLeft = [
+  {
+    name: "The Monolith",
+    subtitle: "Space Gray &amp; Borosilicate Glass",
+    image: "/assets/img-1535.jpg",
+    bg: "bg-[#f5f5f7]",
+    imgCls: "drop-shadow-2xl",
+  },
+  {
+    name: "Titanium Edition",
+    subtitle: "Polished Titanium — Limited Run",
+    image: "/assets/img-1535.jpg",
+    bg: "bg-[#e8e8ed]",
+    imgCls: "opacity-60",
+  },
+];
+
+const productsRight = [
+  {
+    name: "The Onyx",
+    subtitle: "Midnight Black Matte Finish",
+    image: "/assets/img-1857.jpg",
+    bg: "bg-[#111]",
+    imgCls: "drop-shadow-lg",
+  },
+  {
+    name: "The Chrome",
+    subtitle: "Brushed Aircraft-Grade Aluminum",
+    image: "/assets/img-1881.jpg",
+    bg: "bg-[#e8e8ed]",
+    imgCls: "",
+  },
+];
+
+function ProductBlock({ name, subtitle, image, bg, imgCls, variant }: {
+  name: string; subtitle: string; image: string; bg: string; imgCls: string; variant: 'large' | 'compact'
+}) {
+  return (
+    <div className={`group flex flex-col items-center text-center reveal`}>
+      <div className={`${bg} aspect-square w-full rounded-[1.5rem] overflow-hidden mb-6 flex items-center justify-center p-8 transition-all duration-500 border border-black/[0.04] ${variant === 'compact' ? 'max-w-[280px] mx-auto' : ''}`}>
+        <Image
+          src={image}
+          alt={name}
+          width={480}
+          height={480}
+          className={`w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ${imgCls}`}
+        />
+      </div>
+      <h3 className={`font-semibold tracking-tight text-[#1d1d1f] mb-0.5 ${variant === 'compact' ? 'text-lg' : 'text-xl'}`}>{name}</h3>
+      <p className={`text-[#86868b] mb-4 font-normal ${variant === 'compact' ? 'text-xs' : 'text-[13px]'}`}>{subtitle}</p>
+      <a
+        href="#contact"
+        className="bg-[#c9a866] text-white px-6 py-2 rounded-full text-[13px] font-medium tracking-tight hover:bg-[#b8974f] active:scale-[0.98] transition-all duration-300"
+      >
+        Pre-order
+      </a>
+    </div>
+  );
+}
 
 export default function Products() {
   return (
     <section id="products" className="py-32 bg-white">
-      <div className="max-w-screen-xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[#1d1d1f]">
-            Signature Finishes.
+      <div className="max-w-screen-xl mx-auto px-6 md:px-12">
+        <div className="text-center mb-16 reveal" style={{ "--index": 0 } as React.CSSProperties}>
+          <h2 className="text-4xl md:text-6xl font-semibold tracking-tighter text-[#1d1d1f]">
+            Signature finishes.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Product 1: The Monolith */}
-          <div className="group flex flex-col items-center text-center">
-            <div className="bg-[#f5f5f7] aspect-square w-full rounded-2xl overflow-hidden mb-8 flex items-center justify-center p-12 transition-all">
-              <Image
-                src="/assets/img-1535.jpg"
-                alt="The Monolith Grinder"
-                width={600}
-                height={600}
-                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
-              />
-            </div>
-            <h3 className="text-2xl font-bold text-[#1d1d1f] mb-1">The Monolith</h3>
-            <p className="text-[#86868b] mb-4 font-normal">Space Gray &amp; Borosilicate Glass</p>
-            <a href="#contact" className="bg-[#0071e3] text-white px-6 py-2 rounded-full text-sm font-normal hover:bg-[#0077ed] transition-colors">
-              Shop
-            </a>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+          {/* Left: 2 products stacked */}
+          <div className="flex flex-col gap-8">
+            {productsLeft.map((p, i) => (
+              <ProductBlock key={p.name} {...p} variant={i === 0 ? 'large' : 'compact'} />
+            ))}
           </div>
 
-          {/* Product 2: The Onyx */}
-          <div className="group flex flex-col items-center text-center">
-            <div className="bg-black aspect-square w-full rounded-2xl overflow-hidden mb-8 flex items-center justify-center p-12 transition-all">
-              <Image
-                src="/assets/img-1857.jpg"
-                alt="The Onyx Grinder"
-                width={600}
-                height={600}
-                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 brightness-90 contrast-125"
-              />
-            </div>
-            <h3 className="text-2xl font-bold text-[#1d1d1f] mb-1">The Onyx</h3>
-            <p className="text-[#86868b] mb-4 font-normal">Midnight Black Matte Finish</p>
-            <a href="#contact" className="bg-[#0071e3] text-white px-6 py-2 rounded-full text-sm font-normal hover:bg-[#0077ed] transition-colors">
-              Shop
-            </a>
-          </div>
-
-          {/* Product 3: The Chrome */}
-          <div className="group flex flex-col items-center text-center">
-            <div className="bg-[#e8e8ed] aspect-square w-full rounded-2xl overflow-hidden mb-8 flex items-center justify-center p-12 transition-all">
-              <Image
-                src="/assets/img-1881.jpg"
-                alt="The Chrome Grinder"
-                width={600}
-                height={600}
-                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
-              />
-            </div>
-            <h3 className="text-2xl font-bold text-[#1d1d1f] mb-1">The Chrome</h3>
-            <p className="text-[#86868b] mb-4 font-normal">Brushed Aircraft-Grade Aluminum</p>
-            <a href="#contact" className="bg-[#0071e3] text-white px-6 py-2 rounded-full text-sm font-normal hover:bg-[#0077ed] transition-colors">
-              Shop
-            </a>
+          {/* Right: 2 products stacked */}
+          <div className="flex flex-col gap-8">
+            {productsRight.map((p, i) => (
+              <ProductBlock key={p.name} {...p} variant={i === 0 ? 'compact' : 'large'} />
+            ))}
           </div>
         </div>
       </div>

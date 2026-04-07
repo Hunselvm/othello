@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const geist = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Othello Twist — The Last Grinder You'll Ever Own",
-  description: "Dutch engineering with German manufacturing. See-through design, magnetic lid, ball-bearing rotation.",
+  title: "Othello Twist — Precision Manual Grinder",
+  description: "Dutch engineering meets German manufacturing. Borosilicate glass body, magnetic lid, ball-bearing mechanism. The last grinder you'll ever own.",
 };
 
 export default function RootLayout({
@@ -15,8 +15,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className={geist.className}>
+      <body>{children}</body>
     </html>
   );
 }
