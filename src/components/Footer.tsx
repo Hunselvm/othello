@@ -7,18 +7,13 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
           {/* Logo */}
           <div className="col-span-2 md:col-span-1 space-y-4">
-            <div className="flex items-start gap-2">
-              <Image
-                src="/assets/logo-icon.png"
-                alt="Othello Twist Logo"
-                width={20}
-                height={20}
-                className="h-5 w-5 object-contain opacity-70"
-              />
-              <span className="text-[13px] font-medium tracking-tight text-[#1d1d1f]">
-                Othello
-              </span>
-            </div>
+            <Image
+              src="/assets/logo-full.jpg"
+              alt="Othello Twist Logo"
+              width={120}
+              height={120}
+              className="w-28 h-28 object-contain"
+            />
             <div className="space-y-1.5 text-[#424245] text-[13px] leading-relaxed">
               <p>Nederland | Budel</p>
               <p><a href="tel:+31645904670" className="hover:text-[#1d1d1f] transition-colors">(+31) 06 45 90 46 70</a></p>

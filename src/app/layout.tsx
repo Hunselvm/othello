@@ -1,8 +1,20 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"] });
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Othello Twist — Precision Manual Grinder",
@@ -15,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={geist.className}>
-      <body>{children}</body>
+    <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`}>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

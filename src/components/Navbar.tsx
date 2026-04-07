@@ -8,11 +8,11 @@ export default function Navbar() {
       <div className="flex justify-between items-center px-6 md:px-12 py-3 max-w-screen-xl mx-auto w-full">
         <a href="/" className="flex items-center gap-2.5">
           <Image
-            src="/assets/logo-icon.png"
+            src="/assets/logo-shakespeare.png"
             alt="Othello Twist Logo"
-            width={28}
-            height={28}
-            className="h-7 w-7 object-contain"
+            width={44}
+            height={44}
+            className="h-11 w-11 object-contain"
           />
           <span className="text-[15px] font-medium tracking-tight text-[#1d1d1f]">
             Othello
